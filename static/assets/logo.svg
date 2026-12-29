@@ -1,0 +1,73 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128">
+
+    <title>TraceBug Logo</title>
+
+    <rect x="2" y="2"
+          width="124" height="124"
+          rx="28"
+          fill="#101722"
+          stroke="#2B3D50"
+          stroke-width="3"/>
+
+    <rect x="13" y="13"
+          width="102" height="102"
+          rx="21"
+          fill="#1B2838"/>
+
+    <g fill="none"
+       stroke="#83A6CD"
+       stroke-width="4"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+        <!-- Scanning brackets -->
+
+        <path d="
+            M24 42 V24 H42
+            M86 24 H104 V42
+            M104 86 V104 H86
+            M42 104 H24 V86
+        "/>
+
+        <!-- Bug body -->
+
+        <rect x="47" y="45"
+              width="34" height="43"
+              rx="17"/>
+
+        <!-- Head and body division -->
+
+        <path d="
+            M54 45 V39
+            Q64 26 74 39
+            V45
+            M64 46 V87
+        "/>
+
+        <!-- Left legs -->
+
+        <path d="
+            M47 55 L35 46
+            M47 66 H32
+            M47 77 L35 88
+        "/>
+
+        <!-- Right legs -->
+
+        <path d="
+            M81 55 L93 46
+            M81 66 H96
+            M81 77 L93 88
+        "/>
+
+    </g>
+
+    <!-- Diagnostic indicator -->
+
+    <circle cx="64" cy="36"
+            r="3"
+            fill="#65C9A3"/>
+
+</svg>

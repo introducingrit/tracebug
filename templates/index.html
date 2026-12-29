@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="TraceBug — Intelligent AI-powered code analysis and debugging workspace.">
+
+    <meta name="theme-color" content="#101722">
+
+    <title>TraceBug — AI Code Bug Detective</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='assets/logo.svg') }}?v=1">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+</head>
+
+<body>
+
+    <div class="mobile-overlay"
+         id="mobile-overlay"
+         hidden>
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/">
+
+            <img src="{{ url_for('static', filename='assets/logo.svg') }}"
+                 alt="TraceBug logo">
+
+            <div>
+                <h1>Trace<span>Bug.</span></h1>
+                <p>AI CODE INTELLIGENCE</p>
+            </div>
+
+        </a>
+
+        <div class="sidebar-content">
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav aria-label="Main navigation">
+
+                <button class="nav-item active"
+                        data-view="workspace"
+                        aria-current="page">
+                    <span class="nav-icon">⌘</span>
+                    Debugging Studio
+                </button>
+
+                <button class="nav-item"
+                        data-view="history">
+                    <span class="nav-icon">◷</span>
+                    Analysis History
+                    <span class="nav-count"
+                          id="history-count">0</span>
+                </button>
+
+                <button class="nav-item"
+                        data-view="guide">
+                    <span class="nav-icon">◇</span>
+                    User Guide
+                </button>
+
+            </nav>
+
+            <p class="nav-label">QUICK ACTIONS</p>
+
+            <button class="new-button" id="new-analysis">
+                <span>＋</span>
+                New Analysis
+            </button>
+
+            <div class="sidebar-note">
+                <span class="eyebrow">INTELLIGENT DEBUGGING</span>
+                <h3>Better code starts here.</h3>
+                <p>
+                    Inspect, understand and improve your
+                    source code with AI-powered diagnostics.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="system-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="ai-status">Connecting...</span>
+            </div>
+
+            <p>TRACEBUG · VERSION 1.0.0</p>
+            <p>Developed by Ritaja</p>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN APPLICATION -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button menu-button"
+                        id="menu-button"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <span class="breadcrumb">TraceBug</span>
+                <span class="breadcrumb-divider">/</span>
+                <span id="current-view">Debugging Studio</span>
+
+            </div>
+
+            <div class="topbar-right">
+                <span class="engine-label">
+                    <span class="engine-dot"></span>
+                    AI ENGINE
+                </span>
+
+                <a class="github-link"
+                   href="https://github.com/introducingrit"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+            </div>
+
+        </header>
+
+        <!-- WORKSPACE VIEW -->
+
+        <section class="view" id="workspace-view">
+
+            <div class="hero">
+
+                <div>
+                    <p class="eyebrow">
+                        INTELLIGENT CODE ANALYSIS
+                    </p>
+
+                    <h2>Debug with <span>precision.</span></h2>
+
+                    <p class="hero-description">
+                        Find the flaw. Understand the fix.
+                        Build better code with intelligent diagnostics.
+                    </p>
+                </div>
+
+                <div class="hero-mark" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='assets/logo.svg') }}"
+                         alt="">
+                </div>
+
+            </div>
+
+            <div class="workspace-grid">
+
+                <!-- SOURCE CODE PANEL -->
+
+                <section class="panel source-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">01 / INPUT</p>
+                            <h3>Source code</h3>
+                        </div>
+
+                        <span class="small-tag">EDITOR</span>
+                    </div>
+
+                    <form id="analysis-form">
+
+                        <div class="form-group">
+
+                            <label for="language">
+                                Programming language
+                            </label>
+
+                            <select id="language">
+                                <option value="Auto">Auto detect</option>
+                                <option>Python</option>
+                                <option>JavaScript</option>
+                                <option>TypeScript</option>
+                                <option>Java</option>
+                                <option>C</option>
+                                <option>C++</option>
+                                <option>C#</option>
+                                <option>Go</option>
+                                <option>Rust</option>
+                                <option>PHP</option>
+                                <option>Ruby</option>
+                                <option>HTML</option>
+                                <option>CSS</option>
+                                <option>SQL</option>
+                                <option>Kotlin</option>
+                                <option>Swift</option>
+                                <option>Other</option>
+                            </select>
+
+                        </div>
+
+                        <div class="editor">
+
+                            <div class="editor-toolbar">
+
+                                <div class="window-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <span id="filename">untitled.py</span>
+
+                                <div class="editor-actions">
+
+                                    <button type="button"
+                                            class="text-button"
+                                            id="upload-button">
+                                        Upload
+                                    </button>
+
+                                    <button type="button"
+                                            class="text-button"
+                                            id="clear-code">
+                                        Clear
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="editor-body">
+
+                                <div class="line-numbers"
+                                     id="line-numbers"
+                                     aria-hidden="true">1</div>
+
+                                <textarea id="source-code"
+                                          aria-label="Source code"
+                                          spellcheck="false"
+                                          autocapitalize="off"
+                                          autocomplete="off"
+                                          wrap="off"
+                                          maxlength="30000"
+                                          required
+                                          placeholder="Paste your source code here..."></textarea>
+
+                            </div>
+
+                            <div class="editor-footer">
+                                <span id="line-count">1 line</span>
+                                <span id="character-count">
+                                    0 / 30000
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <input type="file"
+                               id="file-input"
+                               accept=".py,.js,.ts,.java,.c,.cpp,.h,.hpp,.cs,.go,.rs,.php,.rb,.html,.css,.sql,.kt,.swift,.txt"
+                               hidden>
+
+                        <button type="button"
+                                class="outline-button example-button"
+                                id="load-example">
+                            Load example code
+                        </button>
+
+                        <div class="form-group">
+
+                            <label for="error-input">
+                                Error message or traceback
+                                <span class="optional">Optional</span>
+                            </label>
+
+                            <textarea id="error-input"
+                                      class="standard-textarea"
+                                      maxlength="5000"
+                                      placeholder="Paste any error message or terminal traceback..."></textarea>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Analysis focus</label>
+
+                            <div class="focus-grid">
+
+                                <label class="focus-option">
+                                    <input type="checkbox"
+                                           value="bugs"
+                                           name="focus"
+                                           checked>
+                                    Bugs &amp; errors
+                                </label>
+
+                                <label class="focus-option">
+                                    <input type="checkbox"
+                                           value="logic"
+                                           name="focus"
+                                           checked>
+                                    Logic
+                                </label>
+
+                                <label class="focus-option">
+                                    <input type="checkbox"
+                                           value="security"
+                                           name="focus"
+                                           checked>
+                                    Security
+                                </label>
+
+                                <label class="focus-option">
+                                    <input type="checkbox"
+                                           value="performance"
+                                           name="focus"
+                                           checked>
+                                    Performance
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="context">
+                                Additional context
+                                <span class="optional">Optional</span>
+                            </label>
+
+                            <textarea id="context"
+                                      class="standard-textarea"
+                                      maxlength="2000"
+                                      placeholder="Describe what your code is supposed to do..."></textarea>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="analysis-depth">
+                                Analysis depth
+                            </label>
+
+                            <select id="analysis-depth">
+                                <option value="quick">Quick scan</option>
+                                <option value="standard" selected>
+                                    Standard analysis
+                                </option>
+                                <option value="deep">
+                                    Deep inspection
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                class="primary-button"
+                                id="analyze-button">
+                            <span>⌕</span>
+                            <span id="analyze-label">
+                                Analyze source code
+                            </span>
+                        </button>
+
+                        <p class="privacy-note">
+                            Your code is sent to Groq for AI analysis.
+                            Remove credentials, private keys and
+                            confidential information before submitting.
+                            TraceBug does not execute your code.
+                        </p>
+
+                        <div class="error-message"
+                             id="analysis-error"
+                             role="alert"
+                             hidden>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- DIAGNOSTICS PANEL -->
+
+                <section class="panel results-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">02 / OUTPUT</p>
+                            <h3>Diagnostics</h3>
+                        </div>
+
+                        <span class="small-tag"
+                              id="analysis-status">
+                            STANDBY
+                        </span>
+
+                    </div>
+
+                    <div class="metrics-grid">
+
+                        <div class="metric-card">
+                            <span>Quality score</span>
+                            <strong id="quality-score">—</strong>
+                            <small>AI estimate / 100</small>
+                        </div>
+
+                        <div class="metric-card">
+                            <span>Issues found</span>
+                            <strong id="issue-count">—</strong>
+                            <small>Potential issues</small>
+                        </div>
+
+                        <div class="metric-card">
+                            <span>Suggested fixes</span>
+                            <strong id="fix-count">—</strong>
+                            <small>Recommendations</small>
+                        </div>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state" id="results-empty">
+
+                        <div class="empty-icon">⌕</div>
+
+                        <h3>Awaiting analysis</h3>
+
+                        <p>
+                            Submit your source code to begin
+                            an intelligent diagnostic scan.
+                        </p>
+
+                        <div class="empty-features">
+                            <span>Bug detection</span>
+                            <span>Security review</span>
+                            <span>Code correction</span>
+                        </div>
+
+                    </div>
+
+                    <!-- LOADING STATE -->
+
+                    <div class="loading-state"
+                         id="loading-state"
+                         role="status"
+                         hidden>
+
+                        <div class="scanner"></div>
+
+                        <h3>Inspecting your code...</h3>
+
+                        <p id="loading-message">
+                            Identifying potential issues.
+                        </p>
+
+                        <button class="outline-button"
+                                id="cancel-analysis">
+                            Cancel analysis
+                        </button>
+
+                    </div>
+
+                    <!-- ANALYSIS RESULTS -->
+
+                    <div id="results-content" hidden>
+
+                        <div class="result-section">
+
+                            <div class="section-heading">
+                                <h4>Analysis overview</h4>
+                                <span id="detected-language"
+                                      class="small-tag">
+                                    —
+                                </span>
+                            </div>
+
+                            <p id="analysis-summary"
+                               class="result-text"></p>
+
+                        </div>
+
+                        <div class="severity-grid">
+
+                            <div class="severity critical">
+                                <strong id="critical-count">0</strong>
+                                <span>Critical</span>
+                            </div>
+
+                            <div class="severity high">
+                                <strong id="high-count">0</strong>
+                                <span>High</span>
+                            </div>
+
+                            <div class="severity medium">
+                                <strong id="medium-count">0</strong>
+                                <span>Medium</span>
+                            </div>
+
+                            <div class="severity low">
+                                <strong id="low-count">0</strong>
+                                <span>Low</span>
+                            </div>
+
+                        </div>
+
+                        <div class="result-section">
+
+                            <div class="section-heading">
+                                <h4>Detected issues</h4>
+
+                                <select id="severity-filter"
+                                        aria-label="Filter issues">
+                                    <option value="all">All issues</option>
+                                    <option value="critical">Critical</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+
+                            <div id="issues-list"></div>
+
+                        </div>
+
+                        <div class="result-section">
+
+                            <h4>Complexity analysis</h4>
+
+                            <div class="complexity-grid">
+
+                                <div>
+                                    <span>Time complexity</span>
+                                    <strong id="time-complexity">—</strong>
+                                </div>
+
+                                <div>
+                                    <span>Space complexity</span>
+                                    <strong id="space-complexity">—</strong>
+                                </div>
+
+                            </div>
+
+                            <p id="complexity-explanation"
+                               class="result-text"></p>
+
+                        </div>
+
+                        <div class="result-section">
+
+                            <h4>Recommendations</h4>
+
+                            <ul id="recommendations-list"
+                                class="recommendations-list">
+                            </ul>
+
+                        </div>
+
+                        <div class="result-section">
+
+                            <div class="section-heading">
+                                <h4>Suggested corrected code</h4>
+
+                                <button class="text-button"
+                                        id="copy-fixed">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <pre class="code-output"><code id="corrected-code"></code></pre>
+
+                            <div class="action-row">
+
+                                <button class="outline-button"
+                                        id="download-fixed">
+                                    Download code
+                                </button>
+
+                                <button class="outline-button"
+                                        id="compare-code">
+                                    Compare
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="action-row">
+
+                            <button class="primary-button"
+                                    id="save-analysis">
+                                Save analysis
+                            </button>
+
+                            <button class="outline-button"
+                                    id="export-report">
+                                Export report
+                            </button>
+
+                        </div>
+
+                        <p class="privacy-note">
+                            AI-generated findings and fixes may be
+                            incomplete or incorrect. Review and test
+                            suggested changes before using them.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY VIEW -->
+
+        <section class="view" id="history-view" hidden>
+
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">YOUR DEBUGGING ARCHIVE</p>
+                    <h2>Analysis <span>history.</span></h2>
+                    <p class="hero-description">
+                        Revisit your previous debugging sessions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="history-toolbar">
+
+                    <input type="search"
+                           id="history-search"
+                           placeholder="Search analyses..."
+                           aria-label="Search analysis history">
+
+                    <select id="history-sort"
+                            aria-label="Sort analyses">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="score">Highest score</option>
+                    </select>
+
+                </div>
+
+                <div class="empty-state" id="history-empty">
+
+                    <div class="empty-icon">◷</div>
+
+                    <h3>No saved analyses</h3>
+
+                    <p>
+                        Your saved debugging sessions
+                        will appear here.
+                    </p>
+
+                    <button class="outline-button"
+                            id="history-create">
+                        Start an analysis
+                    </button>
+
+                </div>
+
+                <div class="history-grid"
+                     id="history-grid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- GUIDE VIEW -->
+
+        <section class="view" id="guide-view" hidden>
+
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">DOCUMENTATION</p>
+                    <h2>TraceBug <span>guide.</span></h2>
+                    <p class="hero-description">
+                        Everything you need to get started.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-grid">
+
+                <article class="panel guide-card">
+                    <span class="guide-number">01</span>
+                    <h3>Provide your source code</h3>
+                    <p>
+                        Paste your code into the editor or
+                        upload a supported source file.
+                    </p>
+                </article>
+
+                <article class="panel guide-card">
+                    <span class="guide-number">02</span>
+                    <h3>Configure your analysis</h3>
+                    <p>
+                        Select a language, analysis focus
+                        and inspection depth.
+                    </p>
+                </article>
+
+                <article class="panel guide-card">
+                    <span class="guide-number">03</span>
+                    <h3>Inspect the diagnostics</h3>
+                    <p>
+                        Review potential bugs, severity levels,
+                        explanations and recommendations.
+                    </p>
+                </article>
+
+                <article class="panel guide-card">
+                    <span class="guide-number">04</span>
+                    <h3>Review suggested fixes</h3>
+                    <p>
+                        Compare corrected code with the original.
+                        Always test changes independently.
+                    </p>
+                </article>
+
+                <article class="panel guide-card">
+                    <span class="guide-number">05</span>
+                    <h3>Save and export</h3>
+                    <p>
+                        Keep useful analyses in your local
+                        history or export a debugging report.
+                    </p>
+                </article>
+
+                <article class="panel guide-card">
+                    <span class="guide-number">06</span>
+                    <h3>Privacy and limitations</h3>
+                    <p>
+                        TraceBug sends code to Groq for analysis
+                        without executing it. Remove secrets
+                        and confidential information first.
+                        Saved analyses remain in browser storage.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>TRACEBUG · AI CODE INTELLIGENCE</span>
+            <span>Designed &amp; developed by Ritaja</span>
+        </footer>
+
+    </main>
+
+    <!-- EXPORT DIALOG -->
+
+    <dialog id="export-dialog" class="modal">
+
+        <div class="section-heading">
+            <h3>Export analysis</h3>
+            <button class="icon-button"
+                    id="close-export"
+                    aria-label="Close export dialog">×</button>
+        </div>
+
+        <p>Choose your preferred report format.</p>
+
+        <div class="export-options">
+
+            <button class="outline-button" data-export="txt">
+                Plain text (.txt)
+            </button>
+
+            <button class="outline-button" data-export="md">
+                Markdown (.md)
+            </button>
+
+            <button class="outline-button" data-export="pdf">
+                PDF document
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- COMPARISON DIALOG -->
+
+    <dialog id="comparison-dialog" class="modal comparison-modal">
+
+        <div class="section-heading">
+            <h3>Code comparison</h3>
+            <button class="icon-button"
+                    id="close-comparison"
+                    aria-label="Close comparison dialog">×</button>
+        </div>
+
+        <div class="comparison-grid">
+
+            <div>
+                <h4>Original code</h4>
+                <pre class="code-output"><code id="original-comparison"></code></pre>
+            </div>
+
+            <div>
+                <h4>Suggested code</h4>
+                <pre class="code-output"><code id="fixed-comparison"></code></pre>
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite">
+    </div>
+
+</body>
+</html>

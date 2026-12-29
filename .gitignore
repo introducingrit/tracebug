@@ -1,0 +1,48 @@
+
+# ==========================================
+# TRACEBUG — GIT IGNORE
+# ==========================================
+
+# Private credentials
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.log
+*.tmp
+uploads/
+exports/
+
+# Local debugging data
+debug_history.json
+analysis_history.json
